@@ -1,10 +1,14 @@
 /* Color palette */
 :root {
+  color-scheme: light;
+
   /* Primary colors */
   --primary: #1a237e;
   --primary-light: #534bae;
   --primary-dark: #000051;
   --primary-text: #ffffff;
+  --primary-background: var(--primary);
+  --header-background: var(--primary);
 
   /* Secondary colors */
   --secondary: #ff6f00;
@@ -30,6 +34,61 @@
   --error-light: #ffebee;
   --info: #0c5460;
   --info-light: #d1ecf1;
+
+  --category-sports-bg: #e8f5e9;
+  --category-sports-text: #2e7d32;
+  --category-arts-bg: #f3e5f5;
+  --category-arts-text: #7b1fa2;
+  --category-academic-bg: #e3f2fd;
+  --category-academic-text: #1565c0;
+  --category-community-bg: #fff3e0;
+  --category-community-text: #e65100;
+  --category-technology-bg: #e8eaf6;
+  --category-technology-text: #3949ab;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --primary: #9fa8da;
+  --primary-light: #5c6bc0;
+  --primary-dark: #283593;
+  --primary-text: #ffffff;
+  --primary-background: #3949ab;
+  --header-background: #283593;
+
+  --secondary: #ff9800;
+  --secondary-light: #ffb74d;
+  --secondary-dark: #ef6c00;
+  --secondary-text: #ffffff;
+
+  --background: #121212;
+  --surface: #1e1e1e;
+  --text-primary: #eeeeee;
+  --text-secondary: #b0b0b0;
+  --border: #424242;
+  --border-light: #333333;
+  --border-focus: #616161;
+
+  --success: #81c784;
+  --success-light: #1b3a20;
+  --warning: #ffb74d;
+  --warning-light: #3d2e16;
+  --error: #ef9a9a;
+  --error-light: #3b1f1f;
+  --info: #80deea;
+  --info-light: #15383c;
+
+  --category-sports-bg: #1b3a20;
+  --category-sports-text: #a5d6a7;
+  --category-arts-bg: #3a2140;
+  --category-arts-text: #ce93d8;
+  --category-academic-bg: #1b3040;
+  --category-academic-text: #90caf9;
+  --category-community-bg: #3d2e16;
+  --category-community-text: #ffcc80;
+  --category-technology-bg: #252b45;
+  --category-technology-text: #9fa8da;
 }
 
 * {
@@ -54,7 +113,7 @@ header {
   text-align: center;
   padding: 12px 0;
   margin-bottom: 15px;
-  background-color: var(--primary);
+  background-color: var(--header-background);
   color: var(--primary-text);
   border-radius: 5px;
   box-shadow: 0 3px 6px rgba(0, 0, 0, 0.16);
@@ -288,7 +347,7 @@ section h3 {
 }
 
 button {
-  background-color: var(--primary);
+  background-color: var(--primary-background);
   color: white;
   border: none;
   padding: 6px 12px;
@@ -504,7 +563,7 @@ footer {
   width: 36px;
   height: 100%; /* Make button match input height */
   min-height: 32px; /* Ensure minimum clickable area */
-  background: var(--primary);
+  background: var(--primary-background);
   color: white;
   border: none;
   border-radius: 0 20px 20px 0;
@@ -564,7 +623,7 @@ footer {
 .difficulty-filter.active,
 .day-filter.active,
 .time-filter.active {
-  background-color: var(--primary);
+  background-color: var(--primary-background);
   color: white;
   border-color: var(--primary-dark);
 }
@@ -621,6 +680,9 @@ footer {
   position: absolute;
   top: 10px;
   right: 15px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 #user-status {
@@ -648,6 +710,12 @@ footer {
   padding: 4px 12px;
   font-size: 0.85rem;
   transition: background-color 0.2s;
+}
+
+#theme-toggle {
+  justify-content: center;
+  min-width: 36px;
+  padding: 4px 8px;
 }
 
 .icon-button:hover {

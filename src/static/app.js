@@ -25,14 +25,50 @@ document.addEventListener("DOMContentLoaded", () => {
   const loginForm = document.getElementById("login-form");
   const closeLoginModal = document.querySelector(".close-login-modal");
   const loginMessage = document.getElementById("login-message");
+  const themeToggle = document.getElementById("theme-toggle");
+
+  function setTheme(theme) {
+    const isDark = theme === "dark";
+    document.documentElement.dataset.theme = isDark ? "dark" : "light";
+    themeToggle.textContent = isDark ? "☀️" : "🌙";
+    themeToggle.setAttribute("aria-label", `Switch to ${isDark ? "light" : "dark"} mode`);
+    themeToggle.setAttribute("aria-pressed", String(isDark));
+  }
+
+  setTheme(localStorage.getItem("activityTheme") === "dark" ? "dark" : "light");
+  themeToggle.addEventListener("click", () => {
+    const theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    setTheme(theme);
+    localStorage.setItem("activityTheme", theme);
+  });
 
   // Activity categories with corresponding colors
   const activityTypes = {
-    sports: { label: "Sports", color: "#e8f5e9", textColor: "#2e7d32" },
-    arts: { label: "Arts", color: "#f3e5f5", textColor: "#7b1fa2" },
-    academic: { label: "Academic", color: "#e3f2fd", textColor: "#1565c0" },
-    community: { label: "Community", color: "#fff3e0", textColor: "#e65100" },
-    technology: { label: "Technology", color: "#e8eaf6", textColor: "#3949ab" },
+    sports: {
+      label: "Sports",
+      color: "var(--category-sports-bg)",
+      textColor: "var(--category-sports-text)",
+    },
+    arts: {
+      label: "Arts",
+      color: "var(--category-arts-bg)",
+      textColor: "var(--category-arts-text)",
+    },
+    academic: {
+      label: "Academic",
+      color: "var(--category-academic-bg)",
+      textColor: "var(--category-academic-text)",
+    },
+    community: {
+      label: "Community",
+      color: "var(--category-community-bg)",
+      textColor: "var(--category-community-text)",
+    },
+    technology: {
+      label: "Technology",
+      color: "var(--category-technology-bg)",
+      textColor: "var(--category-technology-text)",
+    },
   };
 
   // State for activities and filters
